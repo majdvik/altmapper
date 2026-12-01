@@ -419,5 +419,23 @@
 <script src="src/license.js"></script>
 <script src="src/sample.js"></script>
 <script src="src/app.js"></script>
+<script src="src/metrics.js"></script>
+<script>
+(function () {
+  function count(name) { if (window.amHit) window.amHit(name); }
+  function bind(id, name) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', function () { count(name); });
+  }
+  var file = document.getElementById('fileInput');
+  if (file) file.addEventListener('change', function () { if (file.files && file.files.length) count('tool_try'); });
+  bind('sampleBtn', 'tool_try');
+  var dl = document.getElementById('downloadBtn');
+  if (dl) dl.addEventListener('click', function () { if (!dl.disabled) count('tool_download'); });
+  bind('buyBtn', 'buy_click');
+  bind('unlockTop', 'buy_click');
+})();
+</script>
 </body>
 </html>

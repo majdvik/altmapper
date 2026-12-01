@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — AltMapper</title>
-<meta name="description" content="AltMapper processes your Shopify CSV in your browser. No store access, no uploads, no analytics.">
+<meta name="description" content="AltMapper processes your Shopify CSV in your browser. No store access, no uploads, no tracking cookies.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -37,7 +37,11 @@
     <ul>
       <li>The page loads its own HTML, CSS and JavaScript from the static host that serves it.</li>
       <li>When you click “Verify”, the license key is sent to Gumroad’s license API (<code>api.gumroad.com</code>) to confirm the purchase. Nothing about your products or files is included.</li>
-      <li>There is no analytics script, advertising pixel or session recorder on this page.</li>
+      <li>The page counts visits anonymously: one request per page view to
+        <code>abacus.jasoncameron.dev</code> increments a number. No cookie, no identifier, no IP
+        address is stored with it, nothing about your CSV or store is included, and the call is
+        skipped entirely when your browser sends Do Not Track.</li>
+      <li>There is no advertising pixel, session recorder or cross-site tracking on this page.</li>
     </ul>
 
     <h2>Payments</h2>
@@ -62,5 +66,6 @@
     </nav>
   </div>
 </footer>
+<script src="../src/metrics.js"></script>
 </body>
 </html>
