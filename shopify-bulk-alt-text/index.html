@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to bulk edit Shopify image alt text from your product CSV — AltMapper</title>
+<meta name="description" content="A step-by-step guide to filling every blank Image Alt Text cell in a Shopify products CSV: export, generate text from your own product data, re-import safely. No app, no store permissions.">
+<meta name="theme-color" content="#f5f2ea">
+<meta property="og:title" content="How to bulk edit Shopify image alt text from a CSV">
+<meta property="og:description" content="Export, fill, re-import. A three-step workflow that updates every product image without an app or store access.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://majdvik.github.io/altmapper/og.png">
+<meta property="og:url" content="https://majdvik.github.io/altmapper/shopify-bulk-alt-text/">
+<link rel="canonical" href="https://majdvik.github.io/altmapper/shopify-bulk-alt-text/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Bulk Edit Image Alt Text in Shopify Using Your Product CSV",
+      "description": "Export, fill, re-import: a three-step workflow for updating every Shopify product image description without an app or store permissions.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": { "@type": "Organization", "name": "AltMapper" },
+      "mainEntityOfPage": "https://majdvik.github.io/altmapper/shopify-bulk-alt-text/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AltMapper", "item": "https://majdvik.github.io/altmapper/" },
+        { "@type": "ListItem", "position": 2, "name": "Bulk alt text guide", "item": "https://majdvik.github.io/altmapper/shopify-bulk-alt-text/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I bulk edit image alt text in Shopify without an app?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Shopify lets you export your products to a CSV file, fill in the Image Alt Text column, and re-import the file to update all image descriptions at once." } },
+        { "@type": "Question", "name": "Will re-importing a Shopify CSV overwrite my prices or inventory?", "acceptedAnswer": { "@type": "Answer", "text": "No, as long as you keep your original columns unchanged and only populate the Image Alt Text column. Always keep a backup of your raw export before importing." } },
+        { "@type": "Question", "name": "Does AltMapper upload my store CSV to an external server?", "acceptedAnswer": { "@type": "Answer", "text": "No. AltMapper runs entirely inside your web browser. Your catalog, pricing, and CSV data never touch an external server or require Shopify store permissions." } },
+        { "@type": "Question", "name": "How many images can I update for free?", "acceptedAnswer": { "@type": "Answer", "text": "You can process and export up to 25 product images free with no account, or unlock unlimited rows with a one-time $12 license." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">A/M</span> AltMapper <small>for Shopify</small></a>
+    <div class="top-actions"><a class="btn btn-sm" href="../index.html#tool">Open the tool</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <a class="back" href="../index.html">← Back to AltMapper</a>
+    <h1>How to bulk edit image alt text in Shopify using your product CSV</h1>
+    <p class="updated">A step-by-step guide · 1 December 2026 · about 5 minutes</p>
+
+    <p>
+      Updating missing image alt text one by one in the Shopify admin takes hours for stores with
+      hundreds of variants. Using Shopify’s native product CSV export and import workflow, you can
+      populate accurate, structured alt descriptions across your entire catalog in minutes — without
+      installing a recurring-fee app or granting store API access.
+    </p>
+
+    <p>
+      <a class="btn btn-primary" href="../index.html#tool">Try the workflow free on 25 images</a>
+    </p>
+
+    <h2>Why bulk alt text matters for store search and accessibility</h2>
+    <p>
+      Screen readers rely on alt text to describe product photos to visually impaired shoppers, while
+      search engines use it to index images in Google Shopping and Image Search. Leaving the field
+      blank wastes organic traffic opportunities. Writing consistent descriptions across every product
+      variant ensures customers and search crawlers understand color, material, and style differences
+      immediately.
+    </p>
+
+    <h2>Step 1: Export your product catalog from Shopify</h2>
+    <p>
+      Open your Shopify admin, go to Products, and click Export. Select all products (or filter by a
+      specific collection) and choose <em>CSV for Excel, Numbers, or other spreadsheet programs</em>.
+      Always save an untouched backup copy of this original file before making any edits, so you can
+      restore your catalog if needed.
+    </p>
+
+    <h2>Step 2: Generate structured alt text without AI guesswork</h2>
+    <p>
+      Upload your exported CSV into AltMapper right in your browser. Instead of guessing details with
+      AI, AltMapper builds clean descriptions directly from your existing product titles, variant
+      options, and image file names. Your file never leaves your device, and you can preview the
+      generated Image Alt Text column across up to 25 images free. With multiple images per product,
+      it reads the parent row through the <code>Handle</code> column, so gallery images inherit the
+      right product name instead of a blank title.
+    </p>
+
+    <h2>Step 3: Re-import safely without overwriting store data</h2>
+    <p>
+      Before importing back into Shopify, verify that only the Image Alt Text cells changed while
+      handles, prices, and inventory quantities remain intact. In Shopify admin, click Import, upload
+      your updated CSV, and check <em>Overwrite any current products that have the same handle</em>.
+      Shopify updates the image descriptions cleanly without duplicating listings or resetting sales
+      history.
+    </p>
+
+    <h2>Best practices for writing clean product image alt text</h2>
+    <p>
+      Keep each image description concise — ideally under 125 characters — and focus on factual
+      product attributes like item name, color, size, or angle. Avoid stuffing repetitive phrases or
+      adding “image of” at the start. Including the specific variant option (such as “Matte Black” or
+      “Large”) helps each gallery photo rank for long-tail buyer searches.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Can I bulk edit image alt text in Shopify without an app?</summary>
+        <p>Yes. Shopify lets you export your products to a CSV file, fill in the Image Alt Text column, and re-import the file to update all image descriptions at once.</p>
+      </details>
+      <details>
+        <summary>Will re-importing a Shopify CSV overwrite my prices or inventory?</summary>
+        <p>No, as long as you keep your original columns unchanged and only populate the Image Alt Text column. Always keep a backup of your raw export before importing.</p>
+      </details>
+      <details>
+        <summary>Does AltMapper upload my store CSV to an external server?</summary>
+        <p>No. AltMapper runs 100% locally inside your web browser. Your product catalog, pricing, and CSV data never touch an external server or require Shopify store permissions.</p>
+      </details>
+      <details>
+        <summary>How many images can I update for free?</summary>
+        <p>You can process and export up to 25 product images free with no account, or unlock unlimited catalog rows with a one-time $12 license.</p>
+      </details>
+    </div>
+
+    <h2>Do the whole catalog in one pass</h2>
+    <p>
+      AltMapper opens in the tab, reads your CSV locally, and downloads a file Shopify accepts without
+      extra cleanup. The first 25 images are free, with no account and no store connection.
+    </p>
+    <p><a class="btn btn-primary" href="../index.html#tool">Open AltMapper</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">© 2026 AltMapper · Built for Shopify CSV exports · Runs locally</div>
+    <nav aria-label="Legal">
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refund.html">Refunds</a>
+      <a href="mailto:majdsong7@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

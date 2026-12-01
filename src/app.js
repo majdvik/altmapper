@@ -438,13 +438,19 @@
     });
   }
 
-  function buy() {
+  function withUtm(url, source) {
+    if (!url) return url;
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    return url + sep + 'utm_source=altmapper&utm_medium=' + source;
+  }
+
+  function buy(source) {
     if (!cfg.buyUrl) return;
     if (/REPLACE/i.test(cfg.gumroadProductId || '')) {
       setStatus('The full version is not on sale yet - the free 25 images work right now. Check back shortly.', true);
       return;
     }
-    window.open(cfg.buyUrl, '_blank', 'noopener');
+    window.open(withUtm(cfg.buyUrl, source || 'hero'), '_blank', 'noopener');
   }
 
   /* ---------- wiring ---------- */
@@ -548,7 +554,7 @@
     el.unlockTop.addEventListener('click', openModal);
     el.buyBtn.addEventListener('click', function () {
       if (state.licensed) return;
-      buy();
+      buy('limit_gate');
     });
     if (el.buyBtn2) el.buyBtn2.addEventListener('click', function (event) { event.preventDefault(); buy(); });
     el.buyFromModal.addEventListener('click', function (event) { event.preventDefault(); buy(); });
