@@ -176,6 +176,35 @@ h1 {
   display: flex; justify-content: space-between;
 }
 
+/* hero demo video */
+.hero-demo { margin-top: 32px; }
+.demo-frame {
+  margin: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+.demo-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+  background: #14151a;
+}
+.demo-cap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 4px 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
 /* ---------- workbench ---------- */
 .tool { padding: 34px 0 8px; scroll-margin-top: 80px; }
 .workbench {
