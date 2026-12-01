@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AltMapper — bulk alt text for Shopify, from your own CSV</title>
+<meta name="description" content="Fill image alt text for every Shopify product in one pass. Drop your products.csv, review the generated text, download a re-importable CSV. No app, no account, no subscription — nothing leaves your browser.">
+<meta name="theme-color" content="#f5f2ea">
+<meta property="og:title" content="AltMapper — bulk alt text for Shopify">
+<meta property="og:description" content="Drop your Shopify products.csv, get SEO-ready image alt text back in seconds. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://majdvik.github.io/altmapper/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://majdvik.github.io/altmapper/">
+<link rel="canonical" href="https://majdvik.github.io/altmapper/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AltMapper — bulk alt text for Shopify">
+<meta name="twitter:description" content="Drop your Shopify products.csv, get SEO-ready image alt text back in seconds. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://majdvik.github.io/altmapper/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark">A/M</span>
+      AltMapper <small>for Shopify</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#compare">Why not an app</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <span class="pill" id="licensePill" data-state="free"><span class="dot"></span><span id="licensePillText">Free — 25 images</span></span>
+      <button class="btn btn-sm" id="unlockTop" type="button">Unlock full version</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Shopify product CSV · alt text at scale</p>
+        <h1>Alt text for every product image. Without an app, an account or a subscription.</h1>
+        <p class="lede">
+          Export your products, drop the CSV here, and download it back with descriptive alt text
+          in every “Image Alt Text” cell. Your catalogue never leaves this browser tab.
+        </p>
+        <ul class="trust">
+          <li>No upload to a server</li>
+          <li>No store access</li>
+          <li>No monthly fee</li>
+        </ul>
+      </div>
+
+      <aside class="proof" aria-label="Example of the transformation">
+        <div class="proof-head"><span>products.csv</span><span>→ with alt text</span></div>
+        <div class="proof-row">
+          <span class="src">linen-shirt-front.jpg</span>
+          <span class="dst"><b>Linen Shirt</b> | S | Shirts</span>
+        </div>
+        <div class="proof-row">
+          <span class="src">mug-side.jpg</span>
+          <span class="dst"><b>Ceramic Mug</b> | Kitchen</span>
+        </div>
+        <div class="proof-row">
+          <span class="src">written-by-hand.jpg</span>
+          <span class="dst">Already written by hand · kept</span>
+        </div>
+        <div class="proof-foot"><span>0 uploads</span><span>0 API calls</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="wrap">
+      <div class="workbench">
+        <div class="wb-head">
+          <div>
+            <h2>Your CSV</h2>
+            <p>Shopify admin → Products → Export → All products → CSV</p>
+          </div>
+          <div class="crumbs"><span>step 1</span><b>export</b><span>·</span><span>step 2</span><b>drop</b><span>·</span><span>step 3</span><b>review</b></div>
+        </div>
+
+        <div class="wb-body">
+          <div class="drop" id="drop">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/>
+            </svg>
+            <h3>Drop your products.csv here</h3>
+            <p>CSV only · processed locally in this tab</p>
+            <p class="drop-actions"><button class="btn" id="chooseBtn" type="button">Choose a CSV</button></p>
+            <p class="sample-line">No export handy? <button class="btn-link" id="sampleBtn" type="button">Try it with a sample</button></p>
+            <input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+          </div>
+
+          <div class="filebar" id="filebar">
+            <div>
+              <div class="name" id="fileName">products.csv</div>
+              <div class="meta" id="fileMeta">—</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm" id="replaceBtn" type="button">Change file</button>
+              <button class="btn btn-sm" id="resetBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="settings" id="settings" hidden>
+            <div class="template-row">
+              <div class="field">
+                <label for="template">Alt text template</label>
+                <input class="input" id="template" type="text" spellcheck="false"
+                       value="{title} | {variant} | {type}"
+                       aria-describedby="templateHelp">
+                <div class="tokens" id="tokens"></div>
+              </div>
+              <div class="field">
+                <label for="maxLength">Max length</label>
+                <select class="select" id="maxLength">
+                  <option value="100">100 characters</option>
+                  <option value="125" selected>125 characters</option>
+                  <option value="150">150 characters</option>
+                </select>
+              </div>
+            </div>
+            <div class="toggles">
+              <label class="check"><input type="checkbox" id="skipExisting" checked> Keep alt text that already exists</label>
+              <label class="check"><input type="checkbox" id="unique" checked> Add a number when two images would read the same</label>
+            </div>
+          </div>
+
+          <div class="stats" id="stats" hidden>
+            <div class="stat"><div class="k">Products</div><div class="v" id="statProducts">0</div></div>
+            <div class="stat"><div class="k">Images</div><div class="v" id="statImages">0</div></div>
+            <div class="stat"><div class="k">To fill</div><div class="v" id="statFill">0</div></div>
+            <div class="stat"><div class="k">Kept</div><div class="v" id="statKept">0</div></div>
+          </div>
+
+          <div class="preview" id="preview" hidden>
+            <div class="preview-head">
+              <h3>Preview</h3>
+              <span class="hint" id="rowCount"></span>
+            </div>
+            <div class="table-wrap" id="tableWrap">
+              <table class="preview-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Image</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Current alt text</th>
+                    <th scope="col">New alt text</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="previewBody"></tbody>
+              </table>
+            </div>
+            <div class="more-row"><button class="btn btn-sm" id="moreBtn" type="button" hidden>Show 50 more</button></div>
+          </div>
+
+          <p class="status-line" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="actions" id="actionsBar" hidden>
+          <div class="note" id="limitNote">Free version fills the first 25 images. Unlock once to export your whole catalogue.</div>
+          <div class="right">
+            <button class="btn" id="buyBtn" type="button">Unlock — $12</button>
+            <button class="btn btn-primary" id="downloadBtn" type="button" disabled>Download CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Three minutes, start to finish</p>
+        <h2>It uses the export Shopify already gives you.</h2>
+        <p>No connection to your store, no permissions to grant. The tool reads one column and writes it back.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01 — EXPORT</div>
+          <h3>Products → Export</h3>
+          <p>In Shopify admin choose All products and export as a plain CSV. That file already contains every image URL and an empty “Image Alt Text” column.</p>
+        </div>
+        <div class="step">
+          <div class="n">02 — DROP</div>
+          <h3>Drop it above</h3>
+          <p>Pick a template or write your own: title, variant, product type, vendor, file name, photo number. Keep the alt text that already exists if you like it.</p>
+        </div>
+        <div class="step">
+          <div class="n">03 — IMPORT</div>
+          <h3>Review, download, re-import</h3>
+          <p>Edit any line by hand, then download the CSV and import it in Shopify with “Overwrite products with the same handle”. Your alt text is live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What you are comparing against</p>
+        <h2>An app costs $20 a month. This costs $12 once.</h2>
+        <p>Matrixify’s Basic plan is $20 per 30 days (<a href="https://matrixify.app/pricing/" rel="noopener" target="_blank">matrixify.app/pricing</a>, checked December 2026). It is a good tool — but it needs a monthly subscription and access to your store to do one job.</p>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Shopify app <small>(e.g. Matrixify)</small></th><th scope="col" class="us">AltMapper</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price</td><td class="no">$20 / month</td><td class="us yes">$12 once</td></tr>
+          <tr><td>Store access</td><td class="no">Install app, grant permissions</td><td class="us">None — you bring a CSV</td></tr>
+          <tr><td>Where your data goes</td><td class="no">Synced through the app</td><td class="us">Never leaves your tab</td></tr>
+          <tr><td>Setup</td><td class="no">App install + mapping</td><td class="us">Drop a file</td></tr>
+          <tr><td>Cancel anytime</td><td class="no">Stop paying, lose the editor</td><td class="us">Yours, permanently</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap pricing">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);letter-spacing:-.015em;margin:0 0 12px;">One payment. One store. No renewals.</h2>
+        <p style="color:var(--ink-2);max-width:52ch;">
+          Try the whole workflow for free on your first 25 images. If the output is useful,
+          unlock the full export once — not every month.
+        </p>
+        <p class="hint" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:18px;">
+          License keys are issued by Gumroad. 30-day refund if it does not do what this page says.
+        </p>
+      </div>
+      <div class="price-card">
+        <div class="eyebrow" style="margin-bottom:6px">Full version</div>
+        <div class="price-line"><span class="amount">$12</span><span class="once">once · lifetime</span></div>
+        <ul>
+          <li>Unlimited images and rows</li>
+          <li>All templates and manual edits</li>
+          <li>Works offline after verification</li>
+          <li>Free updates for one year</li>
+          <li>One store per license</li>
+        </ul>
+        <a class="btn btn-primary" id="buyBtn2" href="#" style="width:100%">Unlock the full version</a>
+        <p class="fine">Paying by card. You get a license key by email; paste it in the tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Straight answers.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does it connect to my Shopify store?</summary>
+          <p>No. It has no network code for your store and never asks for an API key. You export a CSV from Shopify, and the tool rewrites one column in that file. The import back into Shopify is done by you, in Shopify admin.</p>
+        </details>
+        <details>
+          <summary>Will it overwrite the alt text I already wrote?</summary>
+          <p>Only if you uncheck “Keep alt text that already exists”. With it checked, any non-empty cell is preserved exactly as it is and counted as “kept” in the stats.</p>
+        </details>
+        <details>
+          <summary>How do I import the result?</summary>
+          <p>Shopify admin → Products → Import. Choose the downloaded CSV and tick <em>Overwrite any current products that have the same handle</em>. Alt text is stored on the image rows, so the import updates your existing products instead of duplicating them.</p>
+        </details>
+        <details>
+          <summary>Is the text AI-generated?</summary>
+          <p>No. It is deterministic: your product title, variant, type and file name placed into a template you control. Nothing is invented about the product, and the same CSV always produces the same output.</p>
+        </details>
+        <details>
+          <summary>What does the free version include?</summary>
+          <p>The full editor and preview for any file size, and a CSV export covering the first 25 images. The $12 license removes that limit — the file itself is never truncated.</p>
+        </details>
+        <details>
+          <summary>What happens if I lose my license key?</summary>
+          <p>Gumroad emails the key at purchase and keeps it in your library. You can also contact support and we will look it up by the email you paid with.</p>
+        </details>
+        <details>
+          <summary>Refunds?</summary>
+          <p>30 days, no interrogation. If the tool cannot do what this page promises for your export, write to support and the payment is returned.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">© 2026 AltMapper · Built for Shopify CSV exports · Runs locally</div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+      <a href="mailto:majdsong7@gmail.com" id="supportLink">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <h2 id="modalTitle">Unlock the full version</h2>
+    <p>Paste the license key from your Gumroad receipt. It is checked once and then remembered on this device.</p>
+    <div class="field">
+      <label for="licenseInput">License key</label>
+      <input class="input" id="licenseInput" type="text" spellcheck="false" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+    </div>
+    <div class="modal-status" id="modalStatus" role="status" aria-live="polite"></div>
+    <div class="dialog-actions">
+      <a class="btn btn-sm" id="buyFromModal" href="#" target="_blank" rel="noopener">Buy for $12</a>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" id="closeModal" type="button">Close</button>
+        <button class="btn btn-sm btn-primary" id="verifyBtn" type="button">Verify</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:24px 0">
+    <p>AltMapper needs JavaScript. Everything runs in your browser, which is why it can work without an account.</p>
+  </div>
+</noscript>
+
+<script src="src/config.js"></script>
+<script src="src/csv.js"></script>
+<script src="src/alt.js"></script>
+<script src="src/convert.js"></script>
+<script src="src/license.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

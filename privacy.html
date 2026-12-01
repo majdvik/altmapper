@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — AltMapper</title>
+<meta name="description" content="AltMapper processes your Shopify CSV in your browser. No store access, no uploads, no analytics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">A/M</span> AltMapper <small>for Shopify</small></a>
+    <div class="top-actions"><a class="btn btn-sm" href="index.html">Open the tool</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <a class="back" href="index.html">← Back to AltMapper</a>
+    <h1>Privacy</h1>
+    <p class="updated">Last updated 1 December 2026</p>
+
+    <p>AltMapper is a browser tool for rewriting the “Image Alt Text” column of a Shopify product CSV. This page describes exactly what happens to your data, without legal padding.</p>
+
+    <h2>Your CSV never leaves your browser</h2>
+    <p>The file you choose is read with the browser’s File API, parsed and rewritten in page memory. There is no upload endpoint, no storage bucket and no server-side processing of your catalogue. If you open your browser’s network panel while using the tool, you will not see your file being sent anywhere.</p>
+
+    <h2>What is stored on your device</h2>
+    <ul>
+      <li>A local browser setting (<code>localStorage</code>) holds your license key and the date it was checked, so the full version keeps working offline. You can erase it by clearing site data for this page.</li>
+      <li>Your template and options are kept only for the current page session. They are not saved after you close the tab.</li>
+    </ul>
+
+    <h2>Network requests the tool makes</h2>
+    <ul>
+      <li>The page loads its own HTML, CSS and JavaScript from the static host that serves it.</li>
+      <li>When you click “Verify”, the license key is sent to Gumroad’s license API (<code>api.gumroad.com</code>) to confirm the purchase. Nothing about your products or files is included.</li>
+      <li>There is no analytics script, advertising pixel or session recorder on this page.</li>
+    </ul>
+
+    <h2>Payments</h2>
+    <p>Payments are handled by Gumroad, which acts as the seller of record. We receive the email address you used, the country of the payment and the license key — never your card details. Gumroad’s own privacy policy applies to the checkout.</p>
+
+    <h2>Hosting logs</h2>
+    <p>The static host that serves this page may keep standard request logs (IP address, user agent, requested URL) for security and abuse prevention. Those logs do not contain your CSV or any file you process.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:majdsong7@gmail.com">majdsong7@gmail.com</a>.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">© 2026 AltMapper · Runs locally</div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+      <a href="mailto:majdsong7@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
