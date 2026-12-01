@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify image alt text: why it goes missing, and how to write good ones — AltMapper</title>
+<meta name="description" content="Why product images end up with no alt text in Shopify, how to audit the whole catalog in one CSV export, and 12 alt text patterns that read well to screen readers and image search.">
+<meta name="theme-color" content="#f5f2ea">
+<meta property="og:title" content="Shopify image alt text: why it goes missing, and how to write good ones">
+<meta property="og:description" content="A blank alt text column is usually an import problem, not a writing problem. How to audit it, and 12 patterns for descriptions that actually help.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://majdvik.github.io/altmapper/og.png">
+<meta property="og:url" content="https://majdvik.github.io/altmapper/shopify-image-alt-text/">
+<link rel="canonical" href="https://majdvik.github.io/altmapper/shopify-image-alt-text/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Shopify Image Alt Text: Why It Goes Missing and How to Write Good Ones",
+      "description": "Why product images end up with blank alt text, how to audit a whole Shopify catalog from the products CSV, and 12 examples of descriptions that help customers and image search.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": { "@type": "Organization", "name": "AltMapper" },
+      "mainEntityOfPage": "https://majdvik.github.io/altmapper/shopify-image-alt-text/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AltMapper", "item": "https://majdvik.github.io/altmapper/" },
+        { "@type": "ListItem", "position": 2, "name": "Shopify image alt text", "item": "https://majdvik.github.io/altmapper/shopify-image-alt-text/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why is alt text missing on my Shopify product images?", "acceptedAnswer": { "@type": "Answer", "text": "Most blank alt text comes from how images were added, not from neglect: bulk CSV imports that left the Image Alt Text column empty, images uploaded through a file manager or an app that never set descriptions, or theme/version migrations where image records were recreated without their original text." } },
+        { "@type": "Question", "name": "Does missing alt text hurt SEO?", "acceptedAnswer": { "@type": "Answer", "text": "Missing alt text does not block indexing, but it removes the main signal image search uses to understand a photo, and it leaves screen reader users without a description. For product images the practical cost is fewer image search impressions and a weaker accessibility experience." } },
+        { "@type": "Question", "name": "How long should product image alt text be?", "acceptedAnswer": { "@type": "Answer", "text": "Around 100 to 125 characters is a comfortable target: enough to name the product, the variant and the view, short enough that screen readers do not read a paragraph before the next item." } },
+        { "@type": "Question", "name": "Should alt text include keywords?", "acceptedAnswer": { "@type": "Answer", "text": "Write what is in the photo and the product details a shopper would use to tell variants apart. Repeating keywords or adding a comma-separated list reads as spam to people first, and search engines treat it as a weak signal." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">A/M</span> AltMapper <small>for Shopify</small></a>
+    <div class="top-actions"><a class="btn btn-sm" href="../index.html#tool">Open the tool</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <a class="back" href="../index.html">← Back to AltMapper</a>
+    <h1>Shopify image alt text: why it goes missing, and how to write good ones</h1>
+    <p class="updated">A practical guide · 1 December 2026 · about 6 minutes</p>
+
+    <p>
+      “Missing alt text” shows up in almost every Shopify SEO audit, and it is usually described as
+      a writing problem. Most of the time it is not. The column is blank because of how the images
+      were added, and the fastest way to see that is to look at the export rather than the storefront.
+    </p>
+
+    <h2>What alt text actually does</h2>
+    <p>
+      Alt text is the sentence a screen reader says when it reaches an image, and the description
+      image search uses when it cannot read the photo itself. On a product page it has two jobs:
+      tell a blind shopper what the photo shows, and tell a search engine which variant of the
+      product is pictured. Neither job needs a paragraph.
+    </p>
+
+    <h2>Why the column ends up empty</h2>
+    <p>
+      Four causes cover almost every catalog we have seen:
+    </p>
+    <ul>
+      <li><strong>Bulk imports.</strong> A products CSV that left <code>Image Alt Text</code> blank
+        imports cleanly and creates hundreds of images with no description.</li>
+      <li><strong>App and file-manager uploads.</strong> Images pushed through the Files section or
+        a supplier feed often arrive without per-image text; the file name is not the alt text.</li>
+      <li><strong>Theme or platform migrations.</strong> When image records are rebuilt, the
+        description is not always carried over, even though the file itself looks untouched.</li>
+      <li><strong>Variant galleries.</strong> The parent product gets text, then every extra gallery
+        image is added later and left blank because the admin edit is one image at a time.</li>
+    </ul>
+
+    <h2>Audit the whole catalog from one export</h2>
+    <p>
+      In Shopify admin: <em>Products → Export → All products → CSV</em>. Open the file and sort by
+      <code>Image Alt Text</code>. Two things are worth noticing. First, the file is one row per
+      <em>image</em>, not per product — a product with four photos has four rows. Second, only the
+      first row of each product carries <code>Title</code> and <code>Option1 Value</code>; the extra
+      image rows are blank there. That structure is why a plain “fill down” in a spreadsheet
+      quietly copies the wrong product name into neighbouring rows.
+    </p>
+    <p>
+      The reliable way to group rows is the <code>Handle</code> column: every image of the same
+      product shares it. Sort or fill by handle, not by row number, and the file survives re-sorting.
+    </p>
+
+    <h2>What good product alt text looks like</h2>
+    <p>
+      The pattern that works: <em>what is in the photo, then the variant</em>. Name the product, add
+      the attribute that distinguishes this photo (colour, material, size, angle), and stop. Twelve
+      examples from ordinary catalogs:
+    </p>
+    <ul>
+      <li><code>Linen shirt in sand, front view on hanger</code></li>
+      <li><code>Linen shirt in olive, sleeve and cuff detail</code></li>
+      <li><code>Ceramic mug in matte black, 350 ml, handle on the right</code></li>
+      <li><code>Running shoe, grey mesh upper, side profile</code></li>
+      <li><code>Scented candle in amber glass jar, lit on wooden table</code></li>
+      <li><code>Leather tote bag, tan, open showing laptop sleeve</code></li>
+      <li><code>Wool beanie in charcoal, worn, three-quarter view</code></li>
+      <li><code>Stainless water bottle, 750 ml, brushed steel, cap removed</code></li>
+      <li><code>Cotton bedsheet set in white, folded stack, queen size</code></li>
+      <li><code>Notebook with dotted paper, A5, open at a sketched page</code></li>
+      <li><code>Desk lamp in cream, brass arm, switched on at dusk</code></li>
+      <li><code>Packaging box with tissue paper, unboxed gift set</code></li>
+    </ul>
+    <p>
+      Four rules produce those lines: no “image of” at the start, no keyword lists, one variant
+      detail per photo, and roughly 100–125 characters. Product name and file name come from the
+      row itself, so the same shape works for every product in the catalog.
+    </p>
+
+    <h2>How to fill it without doing it by hand</h2>
+    <p>
+      Export, fill the one column, re-import with <em>Overwrite products with the same handle</em>.
+      Prices, inventory and sales history stay as they are; only image descriptions change. Always
+      keep the untouched export as a backup before importing.
+    </p>
+    <p>
+      If the spreadsheet work is the slow part, AltMapper builds the column from each row’s own
+      title, variant and type in the browser — the file never leaves the tab, and no store
+      permission is involved. The first 25 images are free:
+      <a href="../index.html#tool">open the tool</a> or read the
+      <a href="../shopify-bulk-alt-text/">step-by-step CSV guide</a>.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Why is alt text missing on my Shopify product images?</summary>
+        <p>Most blank alt text comes from how images were added: bulk imports that left the Image Alt Text column empty, uploads through a file manager or app that never set descriptions, or migrations where image records were recreated without their original text.</p>
+      </details>
+      <details>
+        <summary>Does missing alt text hurt SEO?</summary>
+        <p>It does not block indexing, but it removes the main signal image search uses to understand a photo and leaves screen reader users without a description. The practical cost is fewer image search impressions and a weaker accessibility experience.</p>
+      </details>
+      <details>
+        <summary>How long should product image alt text be?</summary>
+        <p>Around 100 to 125 characters: enough to name the product, the variant and the view, short enough that a screen reader does not read a paragraph before the next item.</p>
+      </details>
+      <details>
+        <summary>Should alt text include keywords?</summary>
+        <p>Write what is in the photo and the details a shopper uses to tell variants apart. Keyword lists and repeated phrases read as spam to people first, and search engines treat them as a weak signal.</p>
+      </details>
+    </div>
+
+    <p><a class="btn btn-primary" href="../index.html#tool">Try the workflow free on 25 images</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">© 2026 AltMapper · Built for Shopify CSV exports · Runs locally</div>
+    <nav aria-label="Legal">
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refund.html">Refunds</a>
+      <a href="mailto:majdsong7@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
