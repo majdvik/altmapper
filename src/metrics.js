@@ -21,7 +21,8 @@
   }
 
   var path = location.pathname.replace(/index\.html$/, '');
-  var slug = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '') || 'home';
+  var slug = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+  slug = slug.replace(/^altmapper-?/, '') || 'home';
 
   if (!seen[path]) {
     seen[path] = 1;
