@@ -20,6 +20,32 @@
 <meta name="twitter:image" content="https://majdvik.github.io/altmapper/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Ctext x='13' y='41' font-family='monospace' font-size='22' fill='%23fffdf8'%3EA/M%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AltMapper",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "url": "https://majdvik.github.io/altmapper/",
+      "description": "Fills the Shopify products CSV Image Alt Text column for every product image, in the browser, without uploading the file.",
+      "offers": { "@type": "Offer", "price": "12", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does it connect to my Shopify store?", "acceptedAnswer": { "@type": "Answer", "text": "No. It has no network code for your store. You export a CSV from Shopify and the tool rewrites one column in that file." } },
+        { "@type": "Question", "name": "Will it overwrite the alt text I already wrote?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you turn off Keep alt text that already exists. With it on, non-empty cells are preserved exactly." } },
+        { "@type": "Question", "name": "Is the text AI-generated?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is deterministic: your title, variant, type and file name placed into a template you control." } },
+        { "@type": "Question", "name": "What does the free version include?", "acceptedAnswer": { "@type": "Answer", "text": "The full editor and preview for any file size, and a CSV export covering the first 25 images. The $12 license removes that limit." } },
+        { "@type": "Question", "name": "How do I import the result?", "acceptedAnswer": { "@type": "Answer", "text": "Shopify admin, Products, Import. Choose the downloaded CSV and tick Overwrite any current products that have the same handle." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the tool</a>
@@ -57,6 +83,7 @@
           <li>No upload to a server</li>
           <li>No store access</li>
           <li>No monthly fee</li>
+          <li>No AI guesswork</li>
         </ul>
       </div>
 
