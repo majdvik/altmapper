@@ -58,6 +58,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#proof">Before / after</a>
       <a href="#compare">Why not an app</a>
       <a href="shopify-bulk-alt-text/">Guide</a>
       <a href="#pricing">Pricing</a>
@@ -235,6 +236,50 @@
           <p>Edit any line by hand, then download the CSV and import it in Shopify with “Overwrite products with the same handle”. Your alt text is live.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="proof">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Four rows from a real export</p>
+        <h2>What changes, and what does not.</h2>
+        <p>These rows were run through the tool with the default template, then both files were parsed again and compared cell by cell: 3 cells changed, all of them in “Image Alt Text”; 0 cells changed in any other column.</p>
+      </div>
+      <div class="proof-wrap">
+        <table class="proof-table">
+          <thead>
+            <tr>
+              <th scope="col">Image file · product</th>
+              <th scope="col">Image Alt Text — before</th>
+              <th scope="col">After conversion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">linen-shirt-front.jpg<small>Linen Shirt · 45.00 USD · qty 12</small></td>
+              <td data-label="Before"><span class="empty">(empty)</span></td>
+              <td data-label="After"><code>Linen Shirt | S | Shirts</code></td>
+            </tr>
+            <tr>
+              <td class="mono">linen-shirt-back.jpg<small>Linen Shirt · 45.00 USD · qty 12</small></td>
+              <td data-label="Before"><span class="empty">(empty)</span></td>
+              <td data-label="After"><code>Linen Shirt | S | Shirts (2)</code></td>
+            </tr>
+            <tr>
+              <td class="mono">IMG_4021.jpg<small>Ceramic Mug · 24.00 USD · qty 40</small></td>
+              <td data-label="Before"><span class="empty">(empty)</span></td>
+              <td data-label="After"><code>Ceramic Mug | Kitchen</code></td>
+            </tr>
+            <tr>
+              <td class="mono">lamp-2.jpg<small>Desk Lamp · 89.00 USD · qty 5</small></td>
+              <td data-label="Before"><span class="kept">Hand-written by a previous owner</span></td>
+              <td data-label="After"><span class="kept">Hand-written by a previous owner <em>kept</em></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="proof-note">Variant Price and Variant Inventory Qty come back identical on every row — the second image of one product gets a number instead of a duplicate, and the hand-written cell is left untouched because “Keep alt text that already exists” is on by default.</p>
     </div>
   </section>
 

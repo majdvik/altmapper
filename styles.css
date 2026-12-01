@@ -78,6 +78,7 @@ a { color: inherit; }
 .nav a {
   text-decoration: none; font-size: 14px; color: var(--ink-2);
   border-bottom: 1px solid transparent; padding-bottom: 2px;
+  white-space: nowrap;
 }
 .nav a:hover { border-color: var(--ink); }
 .top-actions { display: flex; align-items: center; gap: 10px; }
@@ -383,6 +384,41 @@ table.preview-table { width: 100%; border-collapse: separate; border-spacing: 0;
 .compare .no { color: var(--muted); }
 .compare small { color: var(--muted); font-size: 12px; }
 
+/* before / after proof table */
+.proof-wrap {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2);
+  overflow-x: auto;
+}
+table.proof-table { width: 100%; border-collapse: collapse; min-width: 660px; }
+.proof-table th, .proof-table td {
+  padding: 13px 16px; border-bottom: 1px solid var(--line);
+  text-align: left; font-size: 13.5px; vertical-align: top;
+}
+.proof-table thead th {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); background: #f7f3ea;
+}
+.proof-table tr:last-child td { border-bottom: 0; }
+.proof-table th:nth-child(1) { width: 38%; }
+.proof-table th:nth-child(2) { width: 30%; }
+.proof-table td.mono { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.proof-table td.mono small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+.proof-table code {
+  font-family: var(--mono); font-size: 12px; color: var(--ink);
+  background: #f2ede1; border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px;
+}
+.proof-table .empty {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  border: 1px dashed var(--line-strong); border-radius: 5px; padding: 2px 6px;
+}
+.proof-table .kept { color: var(--muted); }
+.proof-table .kept em {
+  font-style: normal; font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 6px; margin-left: 4px;
+}
+.proof-note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); max-width: 74ch; }
+
 .pricing { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: start; }
 .price-card {
   background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px;
@@ -445,6 +481,13 @@ footer nav a:hover { text-decoration: underline; }
 .status-line.error { color: var(--accent); }
 
 /* responsive */
+@media (max-width: 1180px) {
+  .nav { gap: 15px; }
+  .nav a { font-size: 13.5px; }
+}
+@media (max-width: 1119px) {
+  .nav { display: none; }
+}
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero { padding-top: 44px; }
@@ -484,6 +527,24 @@ footer nav a:hover { text-decoration: underline; }
   .preview-table td:nth-child(5) { grid-column: 2; grid-row: 1; justify-self: end; }
   .alt-input { min-width: 0; width: 100%; }
   .cell-file { max-width: none; }
+
+  /* proof table becomes stacked cards so both columns stay visible */
+  .proof-wrap { overflow: visible; border: 0; background: none; }
+  table.proof-table { min-width: 0; display: block; }
+  .proof-table thead { display: none; }
+  .proof-table tbody { display: block; }
+  .proof-table tr {
+    display: block; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper-2); padding: 12px 14px; margin-bottom: 10px;
+  }
+  .proof-table td { display: block; border: 0; padding: 3px 0; }
+  .proof-table td:nth-child(2)::before,
+  .proof-table td:nth-child(3)::before {
+    content: attr(data-label);
+    display: inline-block; min-width: 52px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
 }
 @media (max-width: 700px) {
   #licensePill { display: none; }
