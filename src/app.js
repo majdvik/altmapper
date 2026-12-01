@@ -440,6 +440,10 @@
 
   function buy() {
     if (!cfg.buyUrl) return;
+    if (/REPLACE/i.test(cfg.gumroadProductId || '')) {
+      setStatus('The full version is not on sale yet - the free 25 images work right now. Check back shortly.', true);
+      return;
+    }
     window.open(cfg.buyUrl, '_blank', 'noopener');
   }
 
